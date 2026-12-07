@@ -6,19 +6,19 @@
   <title>TOPAZZ — Creative upscaling studio</title>
   <style>
     :root{color-scheme:dark;--bg:#101114;--panel:#18191e;--line:#303139;--muted:#9899a4;--text:#f4f3f5;--lime:#d5fa72}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,select,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800}.brand-mark{display:inline-grid;width:38px;height:38px;margin-right:10px;border-radius:50%;place-items:center;background:var(--lime);color:#111}.hero{display:flex;align-items:center;justify-content:space-between;padding:34px 0 24px}.hero h1{font-size:44px;margin:4px 0}.eyebrow{color:var(--lime);text-transform:uppercase;font-size:12px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.stage,.controls{border:1px solid var(--line);border-radius:14px;background:var(--panel)}.stage-head,.stage-foot{height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}.canvas-wrap{position:relative;height:520px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}.dropzone{text-align:center}.primary,.secondary{border:0;border-radius:8px;padding:11px 16px}.primary{background:var(--lime);color:#111;font-weight:800}.secondary{border:1px solid var(--line);background:transparent;color:var(--text)}.hidden{display:none!important}.media-view{display:none;width:100%;height:100%;position:relative}.media-view.show{display:grid;place-items:center}.media-view img,.media-view canvas{max-width:100%;max-height:100%}.media-view img{object-fit:contain}.controls{padding:20px}.controls h2{margin:0}.field-label{display:flex;justify-content:space-between;margin:14px 0 7px}.select,.range{width:100%}.select{height:42px;padding:0 10px;color:var(--text);background:#202127;border:1px solid var(--line);border-radius:7px}.range{accent-color:var(--lime)}.divider{height:1px;background:var(--line);margin:16px -20px}.enhance{width:100%;margin-top:4px}.enhance:disabled{opacity:.6;cursor:wait}.progress{height:5px;margin-top:12px;border-radius:5px;background:#292a31;overflow:hidden}.progress i{display:block;width:0;height:100%;background:var(--lime);transition:width .15s}.status{min-height:42px;margin-top:10px;color:#c4c5cd}.warning{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:900px){.workspace{grid-template-columns:1fr}.canvas-wrap{height:420px}.hero h1{font-size:34px}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,select,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800}.brand-mark{display:inline-grid;width:38px;height:38px;margin-right:10px;border-radius:50%;place-items:center;background:var(--lime);color:#111}.hero{display:flex;align-items:center;justify-content:space-between;padding:34px 0 24px}.hero h1{font-size:44px;margin:4px 0}.eyebrow{color:var(--lime);text-transform:uppercase;font-size:12px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.stage,.controls{border:1px solid var(--line);border-radius:14px;background:var(--panel)}.stage-head,.stage-foot{height:56px;padding:0 18px;display:flex;align-items:center;justify-content:space-between}.canvas-wrap{position:relative;height:520px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}.dropzone{text-align:center}.primary,.secondary{border:0;border-radius:8px;padding:11px 16px}.primary{background:var(--lime);color:#111;font-weight:800}.secondary{border:1px solid var(--line);background:transparent;color:var(--text)}.hidden{display:none!important}.media-view{display:none;width:100%;height:100%;position:relative}.media-view.show{display:grid;place-items:center}.media-view img,.media-view video,.media-view canvas{max-width:100%;max-height:100%}.media-view img,.media-view video{object-fit:contain}.media-view canvas{display:none}.media-view video{display:none}.controls{padding:20px}.controls h2{margin:0}.field-label{display:flex;justify-content:space-between;margin:14px 0 7px}.select,.range{width:100%}.select{height:42px;padding:0 10px;color:var(--text);background:#202127;border:1px solid var(--line);border-radius:7px}.range{accent-color:var(--lime)}.divider{height:1px;background:var(--line);margin:16px -20px}.enhance{width:100%;margin-top:4px}.enhance:disabled{opacity:.6;cursor:wait}#videoExportBtn{width:100%;margin-top:8px}.progress{height:5px;margin-top:12px;border-radius:5px;background:#292a31;overflow:hidden}.progress i{display:block;width:0;height:100%;background:var(--lime);transition:width .15s}.status{min-height:42px;margin-top:10px;color:#c4c5cd}.warning{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}@media(max-width:900px){.workspace{grid-template-columns:1fr}.canvas-wrap{height:420px}.hero h1{font-size:34px}}
   </style>
 </head>
 <body>
   <div class="shell">
     <header class="topbar"><div class="brand"><span class="brand-mark">✳</span>TOPAZZ</div><span>BROWSER PREVIEW</span></header>
-    <section class="hero"><div><div class="eyebrow">Your media, renewed</div><h1>Make every detail count.</h1><p>Enhance photos locally with AI super-resolution.</p></div></section>
+    <section class="hero"><div><div class="eyebrow">Your media, renewed</div><h1>Make every detail count.</h1><p>Enhance photos with AI and apply real-time adjustments to video.</p></div></section>
     <main class="workspace">
       <section class="stage">
-        <div class="stage-head"><strong>Photo</strong><span id="fileMeta">No media loaded</span></div>
+        <div class="stage-head"><strong id="mediaKind">Photo</strong><span id="fileMeta">No media loaded</span></div>
         <div class="canvas-wrap">
-          <div class="dropzone" id="dropzone"><h2>Drop a photo here</h2><p>Start with a file from your device</p><button class="primary" id="chooseBtn">Choose photo</button></div>
-          <div class="media-view" id="mediaView"><img id="imagePreview" alt="Selected photo"><canvas id="workCanvas"></canvas></div>
+          <div class="dropzone" id="dropzone"><h2>Drop a photo or video here</h2><p>Start with a file from your device</p><button class="primary" id="chooseBtn">Choose media</button></div>
+          <div class="media-view" id="mediaView"><img id="imagePreview" alt="Selected photo"><video id="videoPreview" controls playsinline></video><canvas id="workCanvas"></canvas></div>
         </div>
         <div class="stage-foot"><span id="previewNote">Choose a file to begin</span><button class="secondary hidden" id="saveBtn">Export PNG</button></div>
       </section>
@@ -34,52 +34,86 @@
         <select class="select" id="scale"><option value="1">1× · Original</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
         <div class="divider"></div>
         <button class="primary enhance" id="enhanceBtn">Apply enhancement</button>
+        <button class="secondary hidden" id="videoExportBtn">Export enhanced video</button>
         <div class="progress"><i id="progressBar"></i></div>
         <div class="status" id="status">Ready when you are</div>
-        <div class="warning"><b>About AI processing</b><br>AI runs in a background worker. Model weights download once and are cached locally. Large images are reduced to a browser-safe AI input size.</div>
+        <div class="warning"><b>About local processing</b><br>Photo AI runs in a background worker with a browser-safe input size. Video uses live browser adjustments and can be exported as WebM; AI super-resolution is photo-only.</div>
       </aside>
     </main>
   </div>
-  <input class="hidden" type="file" id="fileInput" accept="image/*">
+  <input class="hidden" type="file" id="fileInput" accept="image/*,video/*">
 
   <script>
     (() => {
       const $ = id => document.getElementById(id);
-      const fileInput = $('fileInput'), dropzone = $('dropzone'), mediaView = $('mediaView'), img = $('imagePreview'), canvas = $('workCanvas');
-      let ctx = canvas.getContext('2d', { willReadFrequently: true }), file = null, url = null, enhanced = false, processing = false;
+      const fileInput = $('fileInput'), dropzone = $('dropzone'), mediaView = $('mediaView'), img = $('imagePreview'), video = $('videoPreview'), canvas = $('workCanvas');
+      let ctx = canvas.getContext('2d', { willReadFrequently: true }), file = null, url = null, kind = 'image', enhanced = false, processing = false, recording = false, raf = 0;
 
       $('chooseBtn').onclick = () => fileInput.click();
       fileInput.onchange = () => fileInput.files[0] && loadFile(fileInput.files[0]);
-      ['dragenter','dragover'].forEach(type => dropzone.addEventListener(type, event => event.preventPrevent && event.preventPrevent()));
       ['dragenter','dragover'].forEach(type => dropzone.addEventListener(type, event => { event.preventDefault(); dropzone.classList.add('drag'); }));
       ['dragleave','drop'].forEach(type => dropzone.addEventListener(type, event => { event.preventDefault(); dropzone.classList.remove('drag'); }));
       dropzone.addEventListener('drop', event => event.dataTransfer.files[0] && loadFile(event.dataTransfer.files[0]));
 
-      $('intensity').oninput = () => { $('intensityValue').value = $('intensity').value; applyPreview(); };
+      $('intensity').oninput = () => { $('intensityValue').value = $('intensity').value; applyPreview(); applyVideoFilter(); };
+      $('model').onchange = () => applyVideoFilter();
 
       function setStatus(message) { $('status').textContent = message; }
       function formatBytes(bytes) { return bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`; }
 
       function loadFile(selected) {
-        if (!selected.type.startsWith('image/')) { setStatus('Please choose an image file.'); return; }
+        if (!selected.type.startsWith('image/') && !selected.type.startsWith('video/')) { setStatus('Please choose an image or video file.'); return; }
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
         if (url) URL.revokeObjectURL(url);
         file = selected;
         url = URL.createObjectURL(selected);
+        kind = selected.type.startsWith('video/') ? 'video' : 'image';
         enhanced = false;
         dropzone.classList.add('hidden');
         mediaView.classList.add('show');
         $('saveBtn').classList.add('hidden');
+        $('mediaKind').textContent = kind === 'video' ? 'Video' : 'Photo';
+        img.style.display = kind === 'image' ? 'block' : 'none';
+        video.style.display = kind === 'video' ? 'block' : 'none';
+        $('videoExportBtn').classList.toggle('hidden', kind !== 'video');
+        $('videoExportBtn').disabled = kind === 'video';
         $('fileMeta').textContent = `${selected.name} · ${formatBytes(selected.size)}`;
-        img.onload = applyPreview;
-        img.src = url;
+        if (kind === 'image') {
+          img.onload = applyPreview;
+          img.src = url;
+        } else {
+          video.src = url;
+          video.onloadedmetadata = () => {
+            $('videoExportBtn').disabled = false;
+            applyVideoFilter();
+            setStatus('Video ready · browser adjustments preview in real time.');
+          };
+          video.onplay = applyVideoFilter;
+        }
         setStatus('Media loaded. Adjust intensity and apply.');
       }
 
       function applyPreview() {
-        if (!file) return;
+        if (!file || kind !== 'image') return;
         const amount = Number($('intensity').value) / 100;
         img.style.filter = `contrast(${1 + amount * .25}) saturate(${1 + amount * .16}) brightness(${1 + amount * .035})`;
         $('previewNote').textContent = enhanced ? 'Enhanced preview' : 'Original preview';
+      }
+
+      function videoFilter() {
+        const amount = Number($('intensity').value) / 100, style = $('model').value;
+        let contrast = 1 + amount * .25, saturation = 1 + amount * .16, brightness = 1 + amount * .035;
+        if (style === 'ai') { contrast = 1 + amount * .34; saturation = 1 + amount * .14; }
+        if (style === 'natural') { contrast = 1 + amount * .12; saturation = 1 + amount * .08; brightness = 1 + amount * .025; }
+        if (style === 'denoise') { contrast = 1 + amount * .12; saturation = 1 + amount * .04; brightness = 1 + amount * .03; }
+        return `contrast(${contrast}) saturate(${saturation}) brightness(${brightness})`;
+      }
+
+      function applyVideoFilter() {
+        if (!file || kind !== 'video') return;
+        video.style.filter = videoFilter();
       }
 
       function makeSafeAIInput(source) {
@@ -145,6 +179,13 @@
 
       $('enhanceBtn').onclick = async () => {
         if (!file) { fileInput.click(); return; }
+        if (kind === 'video') {
+          applyVideoFilter();
+          enhanced = true;
+          $('previewNote').textContent = `Enhanced video preview · ${$('model').value === 'ai' ? 'browser adjustments' : $('model').selectedOptions[0].text}`;
+          setStatus('Video adjustments applied to the live preview. Export the enhanced video when ready.');
+          return;
+        }
         if (processing) return;
         processing = true;
         $('enhanceBtn').disabled = true;
@@ -206,6 +247,96 @@
           setTimeout(() => URL.revokeObjectURL(link.href), 3000);
         }, 'image/png');
       };
+
+      $('videoExportBtn').onclick = exportVideo;
+      async function exportVideo() {
+        if (!file || kind !== 'video' || recording) return;
+        if (!canvas.captureStream || !window.MediaRecorder) { setStatus('This browser does not support video export.'); return; }
+        recording = true;
+        $('videoExportBtn').disabled = true;
+        $('progressBar').style.width = '0%';
+        setStatus('Preparing video export…');
+        const sourceWidth = video.videoWidth || 1280, sourceHeight = video.videoHeight || 720;
+        let scale = Math.min(Number($('scale').value), 4096 / Math.max(sourceWidth, sourceHeight));
+        canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+        canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+        if (canvas.width * canvas.height > 16000000) {
+          scale *= Math.sqrt(16000000 / (canvas.width * canvas.height));
+          canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+          canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+        }
+        const stream = canvas.captureStream(30);
+        let sourceStream = null, recorder;
+        try {
+          const capture = video.captureStream || video.mozCaptureStream;
+          if (capture) {
+            try { sourceStream = capture.call(video); }
+            catch (error) { console.warn('Video audio capture is unavailable:', error); }
+          }
+          sourceStream?.getAudioTracks().forEach(track => stream.addTrack(track));
+          const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+          recorder = new MediaRecorder(stream, { mimeType });
+        } catch (error) {
+          stream.getTracks().forEach(track => track.stop());
+          recording = false;
+          $('videoExportBtn').disabled = false;
+          setStatus(`Video export could not start: ${error.message || 'unsupported browser format'}`);
+          return;
+        }
+
+        const chunks = [];
+        const finish = () => { if (recorder.state !== 'inactive') recorder.stop(); };
+        const onEnded = () => finish();
+        recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+        recorder.onstop = () => {
+          cancelAnimationFrame(raf);
+          video.removeEventListener('ended', onEnded);
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'topazz-enhanced.webm';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+          stream.getTracks().forEach(track => track.stop());
+          sourceStream?.getTracks().forEach(track => track.stop());
+          recording = false;
+          $('videoExportBtn').disabled = false;
+          $('progressBar').style.width = '100%';
+          setStatus(`Export complete · ${sourceStream?.getAudioTracks().length ? 'audio included' : 'silent WebM'}`);
+        };
+        const draw = () => {
+          if (!recording) return;
+          if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+            ctx.filter = videoFilter();
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            ctx.filter = 'none';
+          }
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            $('progressBar').style.width = `${Math.min(100, video.currentTime / video.duration * 100)}%`;
+          }
+          raf = requestAnimationFrame(draw);
+        };
+        try {
+          if (video.currentTime > 0 || video.ended) {
+            await new Promise(resolve => {
+              video.addEventListener('seeked', resolve, { once: true });
+              video.currentTime = 0;
+            });
+          }
+          if (video.paused) await video.play();
+          video.addEventListener('ended', onEnded, { once: true });
+          draw();
+          recorder.start(250);
+          setStatus('Recording enhanced video… keep this tab open.');
+        } catch (error) {
+          recording = false;
+          cancelAnimationFrame(raf);
+          stream.getTracks().forEach(track => track.stop());
+          sourceStream?.getTracks().forEach(track => track.stop());
+          $('videoExportBtn').disabled = false;
+          setStatus(`Video playback could not start: ${error.message || 'try playing the video, then export again'}`);
+        }
+      }
     })();
   </script>
 </body>
