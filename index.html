@@ -25,7 +25,7 @@
       <aside class="controls">
         <h2>Enhancement</h2>
         <div class="field-label"><label for="model">Enhancement style</label></div>
-        <select class="select" id="model"><option value="ai">AI super-resolution · 2×</option><option value="detail">Detail recovery</option><option value="natural">Natural clarity</option><option value="denoise">Denoise & clean</option></select>
+        <select class="select" id="model"><option value="ai">AI super-resolution · 2×</option><option value="detail">Detail recovery</option><option value="natural">Natural clarity</option><option value="denoise">Denoise & clean</option><option value="topaz">Glow Topaz</option></select>
         <div class="divider"></div>
         <div class="field-label"><label for="intensity">Intensity</label><output id="intensityValue">80</output>%</div>
         <input class="range" id="intensity" type="range" min="0" max="100" value="80">
@@ -56,7 +56,10 @@
       dropzone.addEventListener('drop', event => event.dataTransfer.files[0] && loadFile(event.dataTransfer.files[0]));
 
       $('intensity').oninput = () => { $('intensityValue').value = $('intensity').value; applyPreview(); applyVideoFilter(); };
-      $('model').onchange = () => applyVideoFilter();
+      $('model').onchange = () => {
+        applyPreview();
+        applyVideoFilter();
+      };
 
       function setStatus(message) { $('status').textContent = message; }
       function formatBytes(bytes) { return bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`; }
@@ -98,7 +101,9 @@
       function applyPreview() {
         if (!file || kind !== 'image') return;
         const amount = Number($('intensity').value) / 100;
-        img.style.filter = `contrast(${1 + amount * .25}) saturate(${1 + amount * .16}) brightness(${1 + amount * .035})`;
+        img.style.filter = $('model').value === 'topaz'
+          ? `contrast(${1 + amount * .22}) saturate(${1 + amount * .28}) brightness(${1 + amount * .07}) sepia(${amount * .12})`
+          : `contrast(${1 + amount * .25}) saturate(${1 + amount * .16}) brightness(${1 + amount * .035})`;
         $('previewNote').textContent = enhanced ? 'Enhanced preview' : 'Original preview';
       }
 
@@ -108,7 +113,9 @@
         if (style === 'ai') { contrast = 1 + amount * .34; saturation = 1 + amount * .14; }
         if (style === 'natural') { contrast = 1 + amount * .12; saturation = 1 + amount * .08; brightness = 1 + amount * .025; }
         if (style === 'denoise') { contrast = 1 + amount * .12; saturation = 1 + amount * .04; brightness = 1 + amount * .03; }
-        return `contrast(${contrast}) saturate(${saturation}) brightness(${brightness})`;
+        if (style === 'topaz') { contrast = 1 + amount * .22; saturation = 1 + amount * .28; brightness = 1 + amount * .07; }
+        const sepia = style === 'topaz' ? ` sepia(${amount * .12})` : '';
+        return `contrast(${contrast}) saturate(${saturation}) brightness(${brightness})${sepia}`;
       }
 
       function applyVideoFilter() {
@@ -150,10 +157,37 @@
         const saturation = 1 + amount * (style === 'natural' ? .08 : style === 'denoise' ? .04 : .16);
         for (let i = 0; i < data.length; i += 4) {
           const r = data[i], g = data[i + 1], b = data[i + 2], gray = .299 * r + .587 * g + .114 * b;
-          data[i] = (gray + (r - gray) * saturation - 128) * contrast + 128;
-          data[i + 1] = (gray + (g - gray) * saturation - 128) * contrast + 128;
-          data[i + 2] = (gray + (b - gray) * saturation - 128) * contrast + 128;
+          let red = (gray + (r - gray) * saturation - 128) * contrast + 128;
+          let green = (gray + (g - gray) * saturation - 128) * contrast + 128;
+          let blue = (gray + (b - gray) * saturation - 128) * contrast + 128;
+          if (style === 'topaz') {
+            const topazAmount = amount * .32;
+            const highlight = Math.max(0, gray - 145) / 110;
+            red = red * (1 - topazAmount * .12) + (red * 1.08 + highlight * 18) * topazAmount;
+            green = green * (1 - topazAmount * .08) + (green * 1.04 + highlight * 12) * topazAmount;
+            blue = blue * (1 - topazAmount * .18) + (blue * .82 - highlight * 8) * topazAmount;
+          }
+          data[i] = red;
+          data[i + 1] = green;
+          data[i + 2] = blue;
         }
+      }
+
+      function applyTopazGlow(amount) {
+        if (amount <= 0) return;
+        const glowCanvas = document.createElement('canvas');
+        glowCanvas.width = canvas.width;
+        glowCanvas.height = canvas.height;
+        const glowCtx = glowCanvas.getContext('2d');
+        glowCtx.drawImage(canvas, 0, 0);
+        glowCtx.filter = `saturate(${1 + amount * .45}) blur(${Math.max(2, canvas.width / 180 * amount)}px)`;
+        glowCtx.drawImage(canvas, 0, 0);
+        glowCtx.filter = 'none';
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = amount * .14;
+        ctx.drawImage(glowCanvas, 0, 0);
+        ctx.restore();
       }
 
       let aiWorker = null;
@@ -218,6 +252,7 @@
             const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
             adjustPixels(pixels, amount, style);
             ctx.putImageData(pixels, 0, 0);
+            if (style === 'topaz') applyTopazGlow(amount);
           }
 
           $('progressBar').style.width = '100%';

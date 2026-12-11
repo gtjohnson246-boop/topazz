@@ -5,7 +5,7 @@ A browser-based photo and video enhancement demo. Serve this folder over HTTP (f
 ## What works
 
 - Load local photos or videos by file picker or drag and drop.
-- Use AI super-resolution, Detail recovery, Natural clarity, or Denoise & clean.
+- Use AI super-resolution, Detail recovery, Natural clarity, Denoise & clean, or Glow Topaz.
 - Run AI super-resolution locally in a background worker using `Xenova/swin2SR-classical-sr-x2-64` via Transformers.js, keeping the interface responsive.
 - Automatically resize very large photos before AI inference to prevent browser crashes and excessive memory use.
 - Export enhanced photos as PNG or JPG.
